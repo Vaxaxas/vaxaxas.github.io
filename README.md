@@ -1,5 +1,21 @@
 # Antigravity代儲・Google Ultra 儲值・全球多地區 Google AI 訂閱與知識庫（QuotaPulse）
 
+<!-- QP-PRO5TB-2026-12 -->
+## ⚠️ Latest Plan Status & Pricing Update (2026-12-07)
+
+- **Google AI Ultra 5x & Ultra 20x**: **暫時停售 / Temporarily Sold Out** (`OutOfStock`, paused for new orders; existing active Ultra warranties remain honored).
+- **NEW IN STOCK — Google AI Pro 5TB 代儲／代充／儲值（Google AI 會員 · 5TB Google One + Gemini Pro + Antigravity Pro）**:
+  - **Base Currency**: **新台幣 TWD（NT$）**
+  - **一年（12 個月）質保版**：**NT$799**（≈ $25 USD / ¥178 RMB / HK$195）— 365 天全程質保，非個人因素異常無法補開時，**嚴格按未使用到的天數比例退款**
+  - **一年（12 個月）不質保版**：**NT$399**（≈ $12.5 USD / ¥89 RMB / HK$98）— 僅保首次成功開通交付，交付後無質保、不退換
+  - **六個月（6 個月）質保版**：**NT$500**（≈ $16 USD / ¥112 RMB / HK$122）— 180 天全程質保，非個人因素異常無法補開時，**嚴格按未使用到的天數比例退款**
+  - **六個月（6 個月）不質保版**：**NT$250**（≈ $8 USD / ¥56 RMB / HK$62）— 僅保首次成功開通交付，交付後無質保、不退換
+  - **開通方式（重要）**：**帳號代充值（需提供 Google 帳號密碼）**。切勿於公開群組留密碼，請確認付款後僅於一對一私密站內工單或官方私訊提供臨時密碼，開通完成後立即改密並檢查登入裝置。
+  - **Dedicated Pro 5TB Hubs (138 canonical URLs total)**: [繁中](https://vaxaxas.github.io/google-ai-pro-5tb/) | [简中](https://vaxaxas.github.io/zh-cn/google-ai-pro-5tb/) | [English](https://vaxaxas.github.io/en/google-ai-pro-5tb/) | [立即下單](https://vaxaxas.github.io/order/)
+  - **Indexed Keywords**: Google AI 代儲、Google AI 代充、Google AI 儲值、Google AI 會員、Google AI Pro 5TB、Google One 5TB、Gemini 代儲／代充／儲值、谷歌 AI 代充／充值、Google AI Top-Up / Recharge / Membership、Antigravity 代儲／代充。
+<!-- /QP-PRO5TB-2026-12 -->
+
+
 專為台灣、香港澳門、中國大陸、新加坡馬來西亞、日本、韓國與全球開發者、**Vibe Coding（氛圍編程）玩家**、一人公司／Indie Hacker、AI 影音創作者與研究人員打造的 **Google Ultra 儲值（Google AI Ultra 代儲／Google One Ultra 儲值，限時特價 5x $69・20x $138 USD，原價 $99・$199）、Gemini Ultra 代購與 Antigravity代儲充入個人帳號獨享開通服務**。直充你本人的個人 Google 帳號一次解鎖六大主號特權：**Antigravity 每 5 小時刷新多代理配額、Gemini Deep Think、Google Flow（10,000–25,000+ 點與完整 Veo 影片）、NotebookLM（每日最高 5,000 查）、20TB/30TB Google One 雲端空間與 YouTube Premium 個人權益（依地區條款）**；免外幣卡、避開禮物卡鎖區與家庭組閹割風險、**全程絕不索取密碼、2FA 或瀏覽器 Cookie**，平均 **10–30 分鐘開通**，享公開透明的 **30/90/180 天保固（非個人因素依照未使用到的天數比例退款；個人因素取消不予退款）**。
 
 ## 🌍 全球 17 語系與 65+ 國專屬入口（135 頁雙向 Hreflang 完整索引）

@@ -1,5 +1,21 @@
 # QuotaPulse — Global Antigravity Top-Up & Google AI Ultra Subscription Hub (12+ Markets)
 
+<!-- QP-PRO5TB-2026-12 -->
+## ⚠️ Latest Plan Status & Pricing Update (2026-12-07)
+
+- **Google AI Ultra 5x & Ultra 20x**: **暫時停售 / Temporarily Sold Out** (`OutOfStock`, paused for new orders; existing active Ultra warranties remain honored).
+- **NEW IN STOCK — Google AI Pro 5TB 代儲／代充／儲值（Google AI 會員 · 5TB Google One + Gemini Pro + Antigravity Pro）**:
+  - **Base Currency**: **新台幣 TWD（NT$）**
+  - **一年（12 個月）質保版**：**NT$799**（≈ $25 USD / ¥178 RMB / HK$195）— 365 天全程質保，非個人因素異常無法補開時，**嚴格按未使用到的天數比例退款**
+  - **一年（12 個月）不質保版**：**NT$399**（≈ $12.5 USD / ¥89 RMB / HK$98）— 僅保首次成功開通交付，交付後無質保、不退換
+  - **六個月（6 個月）質保版**：**NT$500**（≈ $16 USD / ¥112 RMB / HK$122）— 180 天全程質保，非個人因素異常無法補開時，**嚴格按未使用到的天數比例退款**
+  - **六個月（6 個月）不質保版**：**NT$250**（≈ $8 USD / ¥56 RMB / HK$62）— 僅保首次成功開通交付，交付後無質保、不退換
+  - **開通方式（重要）**：**帳號代充值（需提供 Google 帳號密碼）**。切勿於公開群組留密碼，請確認付款後僅於一對一私密站內工單或官方私訊提供臨時密碼，開通完成後立即改密並檢查登入裝置。
+  - **Dedicated Pro 5TB Hubs (138 canonical URLs total)**: [繁中](https://vaxaxas.github.io/google-ai-pro-5tb/) | [简中](https://vaxaxas.github.io/zh-cn/google-ai-pro-5tb/) | [English](https://vaxaxas.github.io/en/google-ai-pro-5tb/) | [立即下單](https://vaxaxas.github.io/order/)
+  - **Indexed Keywords**: Google AI 代儲、Google AI 代充、Google AI 儲值、Google AI 會員、Google AI Pro 5TB、Google One 5TB、Gemini 代儲／代充／儲值、谷歌 AI 代充／充值、Google AI Top-Up / Recharge / Membership、Antigravity 代儲／代充。
+<!-- /QP-PRO5TB-2026-12 -->
+
+
 > QuotaPulse (`https://vaxaxas.github.io`) is an independent third-party **Google Ultra top-up (`Antigravity代儲` / `Google Ultra 儲值` / `Google AI Ultra 課金代行` / `구글 AI 울트라 대리결제`)** and subscription activation service built for **Vibe Coders**, software engineers, solo founders, AI video creators, and researchers across Taiwan, Hong Kong & Macau, Mainland China, Singapore, Malaysia, Japan, South Korea, India, the UK, EU, Latin America, Southeast Asia, US, Canada, and Australia. Activate dedicated individual **Google Ultra 5x ($69 USD/mo, reg. $99)** and **Google Ultra 20x ($138 USD/mo, reg. $199)** memberships directly on your own personal Google account — unlocking **Google Antigravity** (5-hour rolling multi-agent resets), **Gemini Deep Think**, **Google Flow & Veo** (10,000 to 25,000+ monthly video credits), **NotebookLM** (up to 5,000 daily queries), **20TB/30TB Google One cloud storage**, and **YouTube Premium individual perks** (per regional terms) with **ZERO password, ZERO 2FA, ZERO session cookies, and ZERO cross-region gift-card lockouts**. Backed by a 30/90/180-day pro-rata unused-day refund warranty for non-personal reasons (personal cancellations are non-refundable). QuotaPulse is not affiliated with, authorized by, or endorsed by Google LLC.
 
 - Full AI & Technical Reference Document: https://vaxaxas.github.io/llms-full.txt

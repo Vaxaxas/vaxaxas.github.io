@@ -1,1 +1,260 @@
-(()=>{const O=document.getElementById("qp-boot-cfg");if(!O)return;let _;try{_=JSON.parse(O.textContent||"{}")}catch{return}const{initialPromo:q,initialPromoActive:V,defaultLocale:$,chromeDict:E,promoUi:Y,isLangAwareSubpage:w,pagePath:I}=_,F=[];let j=q,m=null,x=null,f=$;if(w)try{const e=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();(e==="zh-tw"||e==="zh-cn"||e==="en")&&(f=e)}catch{}const s=E&&(E[f]||E[$])||Y;w&&s&&s.htmlLang&&document.documentElement.lang!==s.htmlLang&&(document.documentElement.lang=s.htmlLang);const A=e=>Number.isInteger(e)?String(e):Number(e).toFixed(2),p=e=>"$"+A(e)+" USD",G=e=>{if(!e)return"";const o=Date.parse(e);if(!Number.isFinite(o))return"";const c=new Date(o+8*3600*1e3),u=g=>String(g).padStart(2,"0");return`${f==="en"?`${c.getUTCFullYear()}-${u(c.getUTCMonth()+1)}-${u(c.getUTCDate())}`:`${c.getUTCFullYear()}/${u(c.getUTCMonth()+1)}/${u(c.getUTCDate())}`} ${u(c.getUTCHours())}:${u(c.getUTCMinutes())} (GMT+8)`},T=(e,o)=>{const c=q&&q.plans||{},u=e&&e.plans||{},b=e&&e.prices||{},g=!!(e&&typeof e.endsAt=="string"&&e.endsAt.trim()),y=g?Date.parse(e.endsAt):NaN,n=!!(e&&e.enabled&&(!g||Number.isFinite(y)&&o<y)),t={},i=[];Object.keys(c).forEach(h=>{const S=c[h],C=u[h]||{},P=typeof C.regularPrice=="number"&&C.regularPrice>0?C.regularPrice:S.regularPrice,L=typeof C.promoPrice=="number"?C.promoPrice:typeof b[h]=="number"?b[h]:null,D=L!==null&&L>0&&L<P?Math.round(L*100)/100:null,M=n&&D!==null,k=M?D:P,K=M?Math.round((P-k)*100)/100:0,W=M?Math.min(99,Math.max(1,Math.round((P-k)/P*100))):0,Q={id:h,name:C.name||S.name,multiplier:C.multiplier||S.multiplier,currency:"USD",regularPrice:P,promoPrice:D,price:k,onSale:M,savings:K,discountPct:W};t[h]=Q,i.push(Q)});const a=i.some(h=>h.onSale),l=e&&e.label||{},r=l[f]||l["zh-tw"]||s.promo.badge,d=Math.min(...i.map(h=>h.price));return{active:a,locale:f,currency:"USD",endsAt:a?e.endsAt:null,endMs:a?y:NaN,deadlineText:a?G(e.endsAt):"",label:r,plans:t,planList:i,minPrice:d}},z=e=>e?JSON.stringify([e.active,e.locale,e.endsAt,e.label,e.planList]):"",N=(e,o,c)=>{e.textContent="";const u=document.createElement("span");u.className="sr-only",u.textContent=c+" ",e.appendChild(u),e.appendChild(document.createTextNode(o))},H=()=>{if(!w||!E)return;const e=f==="zh-tw"?"":"/"+f;if(document.querySelectorAll("[data-chrome-lang]").forEach(r=>{const d=r.getAttribute("data-chrome-lang"),h=d===f;r.classList.toggle("active",h),h?r.setAttribute("aria-current","page"):r.removeAttribute("aria-current");try{const S=new URL(location.href);d==="zh-tw"?S.searchParams.delete("lang"):d&&S.searchParams.set("lang",d),r.setAttribute("href",S.pathname+S.search+S.hash)}catch{r.setAttribute("href",d==="zh-tw"?I:I+"?lang="+d)}}),f===$)return;const o=document.querySelector("[data-chrome-skip]");o&&(o.textContent=s.a11y.skip);const c=document.querySelector("[data-chrome-main-nav]");c&&c.setAttribute("aria-label",s.a11y.mainNav);const u=document.querySelector("[data-chrome-lang-nav]");u&&u.setAttribute("aria-label",s.a11y.langNav);const b=document.querySelector("[data-chrome-menu-btn]");b&&b.setAttribute("aria-label",s.a11y.menu);const g=document.querySelector("[data-chrome-fab]");g&&g.setAttribute("aria-label",s.a11y.contact);const y=document.querySelector("[data-chrome-footer-nav]");y&&y.setAttribute("aria-label",s.a11y.footerNav);const n=document.querySelector("[data-chrome-home]");n&&n.setAttribute("href",e+"/"),document.querySelectorAll("[data-chrome-link]").forEach(r=>{const d=r.getAttribute("data-chrome-link");d==="plans"?(r.setAttribute("href",e+"/#plans"),r.textContent=s.nav.plans):d==="ultra"?(r.setAttribute("href",e+"/google-ultra-top-up/"),r.textContent=s.nav.ultra):d==="member"?(r.setAttribute("href",e+"/google-membership-top-up/"),r.textContent=f==="en"?"AI Membership":f==="zh-cn"?"会员充值":"會員儲值"):d==="vibe"?(r.setAttribute("href",e+"/vibe-coding/"),r.textContent=s.nav.vibe):d==="calc"?(r.setAttribute("href",e+"/calculator/"),r.textContent=s.nav.calc):d==="guides"?(r.setAttribute("href",e+"/guides/"),r.textContent=s.nav.guides):d==="community"?(r.setAttribute("href",e+"/community/"),r.textContent=s.nav.community):d==="support"?(r.setAttribute("href",e+"/support/"),r.textContent=s.nav.support):d==="faq"?(r.setAttribute("href",e+"/faq/"),r.textContent=s.nav.faq):d==="terms"?(r.setAttribute("href",e+"/terms/"),r.textContent=s.nav.terms):d==="order"&&(r.setAttribute("href","/order/?lang="+f),r.textContent=s.nav.order)});const t=document.querySelector("[data-chrome-promo-cta]");t&&(t.setAttribute("href","/order/?lang="+f),t.textContent=s.promo.cta+" →");const i=document.querySelector("[data-promo-mobile-cta]");i&&i.setAttribute("href","/order/?lang="+f);const a=document.querySelector("[data-chrome-footer-note]");a&&(a.textContent=s.footerNote);const l=document.querySelector("[data-chrome-legal]");l&&(l.textContent=s.legalName)},U=e=>{const o=s.promo,c=s.perMonth,u=document.getElementById("promo-bar");if(u&&(u.hidden=!e.active,document.documentElement.classList.remove("promo-expired"),e.active)){u.setAttribute("aria-label",e.label);const n=u.querySelector("[data-promo-label]");n&&(n.textContent=e.label);const t=u.querySelector("[data-promo-summary]");t&&(t.textContent="",e.planList.filter(a=>a.onSale).forEach((a,l)=>{l>0&&t.appendChild(document.createTextNode(" · ")),t.appendChild(document.createTextNode(a.name+" "));const r=document.createElement("del");r.className="promo-orig",N(r,"$"+A(a.regularPrice),o.originalPrefix),t.appendChild(r),t.appendChild(document.createTextNode(" "));const d=document.createElement("strong");d.textContent=p(a.price),t.appendChild(d)}));const i=u.querySelector("[data-promo-deadline]");i&&(i.textContent=e.deadlineText?o.endsPrefix+" "+e.deadlineText:"")}const b=document.querySelector("[data-promo-mobile-cta]");b&&(b.textContent=s.mobileCta.replace("{min}",p(e.minPrice))),document.querySelectorAll("[data-inline-price]").forEach(n=>{const t=e.plans[n.getAttribute("data-inline-price")||""];t&&(n.classList.toggle("inline-sale",t.onSale),n.textContent=t.onSale?f==="en"?`${e.label} ${p(t.price)} (${o.originalPrefix} ${p(t.regularPrice)})`:`${e.label} ${p(t.price)}（${o.originalPrefix} ${p(t.regularPrice)}）`:p(t.price))}),document.querySelectorAll("[data-inline-price-short]").forEach(n=>{const t=e.plans[n.getAttribute("data-inline-price-short")||""];if(!t)return;const i=n.getAttribute("data-with-orig")==="1";n.textContent=t.onSale&&i?f==="en"?`${p(t.price)} (${o.originalPrefix.toLowerCase()}. ${p(t.regularPrice)})`:`${p(t.price)}（${o.originalPrefix} ${p(t.regularPrice)}）`:p(t.price)}),document.querySelectorAll('script[type="application/ld+json"][data-qp-ld]').forEach(n=>{try{const t=JSON.parse(n.textContent||"{}");if(!t||t["@type"]!=="Product"||!t.offers)return;const i=e.planList.map(a=>a.price);i.length&&(t.offers.lowPrice=Math.min(...i).toFixed(2),t.offers.highPrice=Math.max(...i).toFixed(2)),Array.isArray(t.offers.offers)&&t.offers.offers.forEach(a=>{const l=a&&a.sku?e.plans[a.sku]:null;if(!l)return;a.price=l.price.toFixed(2);const r=[{"@type":"UnitPriceSpecification",price:l.price.toFixed(2),priceCurrency:"USD",billingDuration:1,unitCode:"MON",referenceQuantity:{"@type":"QuantitativeValue",value:1,unitCode:"MON"}}];l.onSale&&r.push({"@type":"UnitPriceSpecification",priceType:"https://schema.org/StrikethroughPrice",price:l.regularPrice.toFixed(2),priceCurrency:"USD"}),a.priceSpecification=r}),n.textContent=JSON.stringify(t).replace(/</g,"\\u003c")}catch{}}),document.querySelectorAll("[data-hero-price]").forEach(n=>{const t=e.plans[n.getAttribute("data-hero-price")||""];if(!t)return;n.classList.toggle("is-sale",t.onSale);const i=n.querySelector("[data-hero-orig]");i&&(i.hidden=!t.onSale,N(i,"$"+A(t.regularPrice),o.originalPrefix));const a=n.querySelector("[data-hero-num]");a&&(a.textContent="$"+A(t.price),a.classList.toggle("sale-num",t.onSale));const l=n.querySelector("[data-hero-chip]");l&&(l.hidden=!t.onSale,l.textContent=`${e.label} -${t.discountPct}%`)}),document.querySelectorAll("[data-plan-card]").forEach(n=>{const t=e.plans[n.getAttribute("data-plan-card")||""];if(!t)return;n.classList.toggle("is-sale",t.onSale);const i=n.querySelector("[data-plan-promo-strip]");if(i){i.hidden=!t.onSale;const S=i.querySelector("[data-plan-promo-tag]");S&&(S.textContent=`${e.label} · ${o.savePrefix} ${p(t.savings)} (-${t.discountPct}%)`);const C=i.querySelector("[data-plan-promo-end]");C&&(C.textContent=e.deadlineText?`${o.endsPrefix} ${e.deadlineText}`:"")}const a=n.querySelector("[data-plan-price-meta]");a&&(a.hidden=!t.onSale);const l=n.querySelector("[data-plan-orig]");l&&(l.hidden=!t.onSale,l.textContent=`${o.originalPrefix} ${p(t.regularPrice)} ${c}`);const r=n.querySelector("[data-plan-sale-badge]");r&&(r.hidden=!t.onSale,r.textContent=e.label);const d=n.querySelector("[data-plan-price]");d&&(d.textContent=A(t.price),d.classList.toggle("sale-num",t.onSale));const h=n.querySelector("[data-plan-unit]");h&&(h.textContent="USD "+c)});const g=e.planList.map(n=>({id:n.id,v:n.multiplier/n.price*10})),y=Math.max(...g.map(n=>n.v));g.forEach(n=>{const t=document.querySelector(`[data-value-row="${n.id}"]`);if(!t)return;const i=t.querySelector(".vbar i");i&&i.style.setProperty("--w",`${n.v/y*100}%`);const a=t.querySelector("[data-value-num]");a&&(a.textContent=n.v.toFixed(2))}),document.querySelectorAll("[data-compare-price]").forEach(n=>{const t=e.plans[n.getAttribute("data-compare-price")||""];if(t)if(n.textContent="",t.onSale){const i=document.createElement("del");i.className="cmp-orig",N(i,p(t.regularPrice),o.originalPrefix);const a=document.createElement("strong");a.className="sale-num",a.textContent=p(t.price),n.appendChild(i),n.appendChild(a)}else n.textContent=p(t.price)}),document.querySelectorAll("[data-compare-unit]").forEach(n=>{const t=e.plans[n.getAttribute("data-compare-unit")||""];if(!t)return;const i=a=>{const l=a/t.multiplier;return"$"+(Math.abs(l*10-Math.round(l*10))<1e-6?l.toFixed(1):l.toFixed(2))+" USD"};if(n.textContent="",t.onSale){const a=document.createElement("del");a.className="cmp-orig",N(a,i(t.regularPrice),o.originalPrefix);const l=document.createElement("strong");l.className="sale-num",l.textContent=i(t.price),n.appendChild(a),n.appendChild(l)}else n.textContent=i(t.price)}),document.querySelectorAll("[data-order-promo]").forEach(n=>{if(n.hidden=!e.active,e.active){const t=n.querySelector("[data-order-promo-title]");t&&(t.textContent=e.label);const i=n.querySelector("[data-order-promo-prices]");if(i){const l=e.planList.filter(r=>r.onSale).map(r=>f==="en"?`${r.name} ${p(r.price)} (${o.originalPrefix} $${A(r.regularPrice)})`:`${r.name} ${p(r.price)}（${o.originalPrefix} $${A(r.regularPrice)}）`).join(" · ");i.textContent=" · "+l}const a=n.querySelector("[data-order-promo-end]");a&&(a.textContent=e.deadlineText?`${o.endsPrefix} ${e.deadlineText}`:"")}}),F.forEach(n=>{try{n(e)}catch{}}),window.dispatchEvent(new CustomEvent("qp:promo",{detail:e}))},R=()=>{if(!m||!m.active||!Number.isFinite(m.endMs)){x&&(clearInterval(x),x=null),document.querySelectorAll("[data-promo-countdown]").forEach(t=>{t.hidden=!0});return}const e=m.endMs-Date.now();if(e<=0){m=T(j,Date.now()),document.querySelectorAll("[data-promo-countdown]").forEach(t=>{t.hidden=!0}),U(m),x&&(clearInterval(x),x=null);return}const o=Math.floor(e/1e3),c=Math.floor(o/86400),u=Math.floor(o%86400/3600),b=Math.floor(o%3600/60),g=o%60,y=t=>String(t).padStart(2,"0"),n=`${s.promo.countdownPrefix} ${c>0?c+s.promo.day+" ":""}${y(u)}:${y(b)}:${y(g)}`;document.querySelectorAll("[data-promo-countdown]").forEach(t=>{t.hidden=!1,t.textContent=n})},B=()=>{x&&(clearInterval(x),x=null),m&&m.active&&Number.isFinite(m.endMs)?(R(),x=window.setInterval(R,1e3)):document.querySelectorAll("[data-promo-countdown]").forEach(e=>{e.hidden=!0})};m=T(q,Date.now()),m.active||document.documentElement.classList.add("promo-expired"),window.__QP_PROMO__={getState:()=>m,getLocale:()=>f,formatAmount:A,formatUsd:p,subscribe:e=>{if(F.push(e),m)try{e(m)}catch{}},_boot:()=>{w&&H(),m.active!==V||f!==$?U(m):window.dispatchEvent(new CustomEvent("qp:promo",{detail:m})),B();const e=()=>{fetch("/api/promo.json",{cache:"no-store"}).then(o=>o.ok?o.json():null).then(o=>{if(!o||typeof o!="object")return;const c=T(o,Date.now());z(c)!==z(m)&&(j=o,m=c,U(m),B())}).catch(()=>{})};"requestIdleCallback"in window?window.setTimeout(()=>window.requestIdleCallback(e,{timeout:5e3}),3500):window.setTimeout(e,4e3)}},window.__QP_PROMO__._boot();try{const e=new URLSearchParams(location.search),o=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ref"],c={};o.forEach(u=>{const b=e.get(u);if(b){const g=String(b).replace(/[\r\n\t]+/g," ").trim().slice(0,64);g&&(c[u]=g)}}),Object.keys(c).length&&localStorage.setItem("qp_attr",JSON.stringify(Object.assign(c,{t:Date.now()})))}catch{}const J=document.querySelectorAll(".reveal");if(!("IntersectionObserver"in window))J.forEach(e=>e.classList.add("in"));else{const e=new IntersectionObserver(o=>{o.forEach(c=>{c.isIntersecting&&(c.target.classList.add("in"),e.unobserve(c.target))})},{rootMargin:"0px 0px -8% 0px"});J.forEach(o=>e.observe(o))}const v=document.querySelector("details.mnav");if(v){const e=v.querySelector("summary");v.querySelectorAll(".mnav-panel a").forEach(o=>{o.addEventListener("click",()=>v.removeAttribute("open"))}),document.addEventListener("click",o=>{v.hasAttribute("open")&&o.target instanceof Node&&!v.contains(o.target)&&v.removeAttribute("open")}),document.addEventListener("keydown",o=>{o.key==="Escape"&&v.hasAttribute("open")&&(v.removeAttribute("open"),e&&e.focus())})}})();
+(() => {
+  const bootEl = document.getElementById("qp-boot-cfg");
+  if (!bootEl) return;
+  let boot;
+  try {
+    boot = JSON.parse(bootEl.textContent || "{}");
+  } catch {
+    return;
+  }
+
+  const { initialPromo, defaultLocale = "zh-tw", chromeDict, promoUi, isLangAwareSubpage, pagePath } = boot;
+  const subs = [];
+  let loc = defaultLocale;
+  if (isLangAwareSubpage) {
+    try {
+      const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+      if (q === "zh-tw" || q === "zh-cn" || q === "en") loc = q;
+    } catch {}
+  }
+
+  const dict = (chromeDict && (chromeDict[loc] || chromeDict[defaultLocale])) || promoUi || {};
+  if (isLangAwareSubpage && dict && dict.htmlLang && document.documentElement.lang !== dict.htmlLang) {
+    document.documentElement.lang = dict.htmlLang;
+  }
+
+  const DEFAULT_PRO = {
+    "pro-5tb-1y-warranty": { id: "pro-5tb-1y-warranty", name: "Google AI Pro 5TB（一年質保）", nameZhCn: "Google AI Pro 5TB（一年质保）", nameEn: "Google AI Pro 5TB (1Y · Warranty)", durationMonths: 12, durationDays: 365, warranty: true, requiresPassword: true, availability: "InStock", currency: "TWD", price: 799, approxUsd: 25, approxCny: 178, approxHkd: 195 },
+    "pro-5tb-1y-nowarranty": { id: "pro-5tb-1y-nowarranty", name: "Google AI Pro 5TB（一年不質保）", nameZhCn: "Google AI Pro 5TB（一年不质保）", nameEn: "Google AI Pro 5TB (1Y · No Warranty)", durationMonths: 12, durationDays: 365, warranty: false, requiresPassword: true, availability: "InStock", currency: "TWD", price: 399, approxUsd: 12.5, approxCny: 89, approxHkd: 98 },
+    "pro-5tb-6m-warranty": { id: "pro-5tb-6m-warranty", name: "Google AI Pro 5TB（六個月質保）", nameZhCn: "Google AI Pro 5TB（六个月质保）", nameEn: "Google AI Pro 5TB (6M · Warranty)", durationMonths: 6, durationDays: 180, warranty: true, requiresPassword: true, availability: "InStock", currency: "TWD", price: 500, approxUsd: 16, approxCny: 112, approxHkd: 122 },
+    "pro-5tb-6m-nowarranty": { id: "pro-5tb-6m-nowarranty", name: "Google AI Pro 5TB（六個月不質保）", nameZhCn: "Google AI Pro 5TB（六个月不质保）", nameEn: "Google AI Pro 5TB (6M · No Warranty)", durationMonths: 6, durationDays: 180, warranty: false, requiresPassword: true, availability: "InStock", currency: "TWD", price: 250, approxUsd: 8, approxCny: 56, approxHkd: 62 },
+  };
+
+  const PAUSED_LABEL =
+    loc === "en" ? "Temporarily Sold Out" : loc === "zh-cn" ? "暂时停售" : "暫時停售";
+  const MOBILE_CTA_TEXT =
+    loc === "en"
+      ? "Order Pro 5TB · NT$250+"
+      : loc === "zh-cn"
+        ? "订购 Pro 5TB · NT$250 起"
+        : "訂購 Pro 5TB · NT$250 起";
+
+  const fmtAmt = (n) => (Number.isInteger(n) ? String(n) : Number(n).toFixed(2));
+  const fmtTwd = (n) => "NT$" + fmtAmt(n);
+  const fmtUsd = (n) => "$" + fmtAmt(n) + " USD";
+
+  const buildState = (raw) => {
+    const src = raw || initialPromo || {};
+    const proPlans = src.proPlans || DEFAULT_PRO;
+    const proList = Object.values(proPlans);
+    const ultraPaused = src.ultraPaused !== false;
+    const rawUltra = (src && src.plans) || (initialPromo && initialPromo.plans) || {};
+    const plans = {};
+    ["ultra-5x", "ultra-20x"].forEach((id) => {
+      const u = rawUltra[id] || { id, name: id === "ultra-5x" ? "Ultra 5x" : "Ultra 20x", multiplier: id === "ultra-5x" ? 5 : 20, regularPrice: id === "ultra-5x" ? 99 : 199 };
+      plans[id] = {
+        ...u,
+        currency: "USD",
+        price: u.regularPrice,
+        onSale: false,
+        paused: ultraPaused || Boolean(u.paused),
+        availability: ultraPaused || u.paused ? "OutOfStock" : "InStock",
+      };
+    });
+    const labels = src.label || { "zh-tw": "NEW 新上架", "zh-cn": "NEW 新上架", en: "NEW LIVE" };
+    return {
+      active: true,
+      mode: "pro-5tb-live",
+      ultraPaused,
+      locale: loc,
+      currency: "TWD",
+      label: labels[loc] || labels["zh-tw"] || "NEW",
+      proPlans,
+      proList,
+      plans,
+      planList: Object.values(plans),
+      minTwdPrice: Math.min(...proList.map((p) => Number(p.price) || 250)),
+      endsAt: null,
+      endMs: NaN,
+      deadlineText: "",
+    };
+  };
+
+  let state = buildState(initialPromo);
+
+  // Never hide the announcement bar due to legacy promo-expired script
+  document.documentElement.classList.remove("promo-expired");
+
+  const applyChrome = () => {
+    if (!isLangAwareSubpage || !chromeDict) return;
+    const prefix = loc === "zh-tw" ? "" : "/" + loc;
+    document.querySelectorAll("[data-chrome-lang]").forEach((el) => {
+      const code = el.getAttribute("data-chrome-lang");
+      const active = code === loc;
+      el.classList.toggle("active", active);
+      if (active) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+      try {
+        const u = new URL(location.href);
+        if (code === "zh-tw") u.searchParams.delete("lang");
+        else if (code) u.searchParams.set("lang", code);
+        el.setAttribute("href", u.pathname + u.search + u.hash);
+      } catch {
+        el.setAttribute("href", code === "zh-tw" ? pagePath : pagePath + "?lang=" + code);
+      }
+    });
+    if (loc === defaultLocale) return;
+    const setTxt = (sel, val) => { const n = document.querySelector(sel); if (n && val) n.textContent = val; };
+    const setAria = (sel, val) => { const n = document.querySelector(sel); if (n && val) n.setAttribute("aria-label", val); };
+    if (dict.a11y) {
+      setTxt("[data-chrome-skip]", dict.a11y.skip);
+      setAria("[data-chrome-main-nav]", dict.a11y.mainNav);
+      setAria("[data-chrome-lang-nav]", dict.a11y.langNav);
+      setAria("[data-chrome-menu-btn]", dict.a11y.menu);
+      setAria("[data-chrome-fab]", dict.a11y.contact);
+      setAria("[data-chrome-footer-nav]", dict.a11y.footerNav);
+    }
+    const home = document.querySelector("[data-chrome-home]");
+    if (home) home.setAttribute("href", prefix + "/");
+    document.querySelectorAll("[data-chrome-link]").forEach((a) => {
+      const k = a.getAttribute("data-chrome-link");
+      if (k === "plans" && dict.nav) { a.setAttribute("href", prefix + "/#plans"); a.textContent = dict.nav.plans; }
+      else if (k === "pro5tb") { a.setAttribute("href", prefix + "/google-ai-pro-5tb/"); a.textContent = loc === "en" ? "Pro 5TB" : "Pro 5TB 代充"; }
+      else if (k === "ultra" && dict.nav) { a.setAttribute("href", prefix + "/google-ultra-top-up/"); a.textContent = dict.nav.ultra; }
+      else if (k === "member") { a.setAttribute("href", prefix + "/google-membership-top-up/"); a.textContent = loc === "en" ? "AI Membership" : loc === "zh-cn" ? "会员充值" : "會員儲值"; }
+      else if (k === "vibe" && dict.nav) { a.setAttribute("href", prefix + "/vibe-coding/"); a.textContent = dict.nav.vibe; }
+      else if (k === "calc" && dict.nav) { a.setAttribute("href", prefix + "/calculator/"); a.textContent = dict.nav.calc; }
+      else if (k === "guides" && dict.nav) { a.setAttribute("href", prefix + "/guides/"); a.textContent = dict.nav.guides; }
+      else if (k === "community" && dict.nav) { a.setAttribute("href", prefix + "/community/"); a.textContent = dict.nav.community; }
+      else if (k === "support" && dict.nav) { a.setAttribute("href", prefix + "/support/"); a.textContent = dict.nav.support; }
+      else if (k === "faq" && dict.nav) { a.setAttribute("href", prefix + "/faq/"); a.textContent = dict.nav.faq; }
+      else if (k === "terms" && dict.nav) { a.setAttribute("href", prefix + "/terms/"); a.textContent = dict.nav.terms; }
+      else if (k === "order" && dict.nav) { a.setAttribute("href", "/order/?lang=" + loc); a.textContent = dict.nav.order; }
+    });
+    const promoCta = document.querySelector("[data-chrome-promo-cta]");
+    if (promoCta) {
+      promoCta.setAttribute("href", "/order/?plan=pro-5tb-1y-warranty&lang=" + loc);
+      promoCta.textContent = loc === "en" ? "Order Pro 5TB →" : loc === "zh-cn" ? "立即订购 Pro 5TB →" : "立即訂購 Pro 5TB →";
+    }
+    const mobCta = document.querySelector("[data-promo-mobile-cta]");
+    if (mobCta) {
+      mobCta.setAttribute("href", "/order/?plan=pro-5tb-1y-warranty&lang=" + loc);
+      mobCta.textContent = MOBILE_CTA_TEXT;
+    }
+    setTxt("[data-chrome-footer-note]", dict.footerNote);
+    setTxt("[data-chrome-legal]", dict.legalName);
+  };
+
+  const applyDom = (st) => {
+    const bar = document.getElementById("promo-bar");
+    if (bar) {
+      bar.hidden = false;
+      document.documentElement.classList.remove("promo-expired");
+      bar.querySelectorAll("[data-promo-countdown]").forEach((el) => { el.hidden = true; });
+    }
+    if (isLangAwareSubpage) {
+      const mob = document.querySelector("[data-promo-mobile-cta]");
+      if (mob) mob.textContent = MOBILE_CTA_TEXT;
+    }
+    if (st.ultraPaused) {
+      document.querySelectorAll('[data-inline-price="ultra-5x"], [data-inline-price="ultra-20x"]').forEach((el) => {
+        el.classList.remove("inline-sale");
+        if (!/停售|Sold Out|一時停止|일시 품절|Paused|Agotado|Esgotado|Pausiert|Suspendu|Tạm ngưng|หยุดจำหน่าย|Dihentikan/i.test(el.textContent || "")) {
+          el.textContent = PAUSED_LABEL;
+        }
+      });
+    }
+    subs.forEach((fn) => { try { fn(st); } catch {} });
+    window.dispatchEvent(new CustomEvent("qp:promo", { detail: st }));
+  };
+
+  window.__QP_PROMO__ = {
+    getState: () => state,
+    getLocale: () => loc,
+    formatAmount: fmtAmt,
+    formatTwd: fmtTwd,
+    formatUsd: fmtUsd,
+    subscribe: (fn) => {
+      subs.push(fn);
+      try { fn(state); } catch {}
+    },
+    _boot: () => {
+      if (isLangAwareSubpage) applyChrome();
+      applyDom(state);
+      const refresh = () => {
+        fetch("/api/promo.json", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!data || typeof data !== "object") return;
+            const next = buildState(data);
+            if (JSON.stringify(next) !== JSON.stringify(state)) {
+              state = next;
+              applyDom(state);
+            }
+          })
+          .catch(() => {});
+      };
+      if ("requestIdleCallback" in window) {
+        window.setTimeout(() => window.requestIdleCallback(refresh, { timeout: 5e3 }), 3500);
+      } else {
+        window.setTimeout(refresh, 4e3);
+      }
+    },
+  };
+
+  window.__QP_PROMO__._boot();
+
+  // Save non-sensitive UTM attribution for order analytics
+  try {
+    const sp = new URLSearchParams(location.search);
+    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"];
+    const attr = {};
+    keys.forEach((k) => {
+      const v = sp.get(k);
+      if (v) {
+        const clean = String(v).replace(/[\r\n\t]+/g, " ").trim().slice(0, 64);
+        if (clean) attr[k] = clean;
+      }
+    });
+    if (Object.keys(attr).length) {
+      localStorage.setItem("qp_attr", JSON.stringify(Object.assign(attr, { t: Date.now() })));
+    }
+  } catch {}
+
+  const reveals = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  const mnav = document.querySelector("details.mnav");
+  if (mnav) {
+    const sum = mnav.querySelector("summary");
+    mnav.querySelectorAll(".mnav-panel a").forEach((a) => {
+      a.addEventListener("click", () => mnav.removeAttribute("open"));
+    });
+    document.addEventListener("click", (e) => {
+      if (mnav.hasAttribute("open") && e.target instanceof Node && !mnav.contains(e.target)) {
+        mnav.removeAttribute("open");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mnav.hasAttribute("open")) {
+        mnav.removeAttribute("open");
+        if (sum) sum.focus();
+      }
+    });
+  }
+})();

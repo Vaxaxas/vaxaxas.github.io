@@ -3,120 +3,132 @@
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
       "identifier": "urn:air:vaxaxas.github.io:catalog:quotapulse-google-ai-membership",
-      "displayName": "QuotaPulse — Global Antigravity Top-Up & Google AI Ultra 5x/20x Subscription Hub",
+      "displayName": "QuotaPulse — Google AI Top-Up / Recharge & Google AI Pro 5TB Membership Hub",
       "type": "application/agent-card+json",
-      "description": "Direct personal-account Google Ultra top-up plans (Google AI Ultra 5x $69/mo [reg. $99] & 20x $138/mo [reg. $199]) across 17+ markets (TW, HK, CN, SG, MY, JP, KR, IN, UK, DE, FR, ES, PT, VI, TH, ID, US, CA, AU), unlocking Google Antigravity, Gemini Deep Think, Google Flow & Veo (10k–25k+ credits), NotebookLM (5,000 queries/day), 20TB/30TB storage, and regional YouTube Premium individual perks — zero password, zero 2FA, zero cookies, zero gift-card locks, with 30/90/180-day pro-rata unused-day refund warranty for non-personal issues.",
+      "description": "Google AI 代儲 / 代充 / 儲值 / 會員 (Google AI Top-Up & Recharge). Active: Google AI Pro 5TB assisted account recharge (password required; use temporary password and change after activation) billed in TWD — 1Y Warranty NT$799 (~$25 USD), 1Y No-Warranty NT$399 (~$12.5 USD), 6M Warranty NT$500 (~$16 USD), 6M No-Warranty NT$250 (~$8 USD). Warranty plans include strict pro-rata unused-day refund for non-personal issues. Note: Google AI Ultra 5x & Ultra 20x are temporarily sold out (OutOfStock).",
       "data": {
         "name": "QuotaPulse",
         "url": "https://vaxaxas.github.io/",
-        "locales": ["zh-Hant-TW", "zh-Hant-HK", "zh-Hans-CN", "zh-Hans-SG", "en-US", "en-GB", "en-IN", "en-SG", "ja-JP", "ko-KR", "es-ES", "pt-BR", "de-DE", "fr-FR", "vi-VN", "th-TH", "id-ID"],
-        "canonicalUrlCount": 135,
+        "currency": "TWD",
+        "locales": [
+          "zh-Hant-TW",
+          "zh-Hant-HK",
+          "zh-Hans-CN",
+          "zh-Hans-SG",
+          "en-US",
+          "en-GB",
+          "en-IN",
+          "en-SG",
+          "ja-JP",
+          "ko-KR",
+          "es-ES",
+          "pt-BR",
+          "de-DE",
+          "fr-FR",
+          "vi-VN",
+          "th-TH",
+          "id-ID"
+        ],
+        "canonicalUrlCount": 138,
         "plans": [
           {
+            "id": "pro-5tb-1y-warranty",
+            "name": "Google AI Pro 5TB (1 Year · Warranty)",
+            "priceTWD": 799,
+            "approxUSD": 25,
+            "billingPeriod": "P1Y",
+            "warranty": true,
+            "refundPolicy": "pro-rata-unused-days",
+            "requiresPassword": true,
+            "availability": "InStock"
+          },
+          {
+            "id": "pro-5tb-1y-nowarranty",
+            "name": "Google AI Pro 5TB (1 Year · No Warranty)",
+            "priceTWD": 399,
+            "approxUSD": 12.5,
+            "billingPeriod": "P1Y",
+            "warranty": false,
+            "refundPolicy": "activation-only",
+            "requiresPassword": true,
+            "availability": "InStock"
+          },
+          {
+            "id": "pro-5tb-6m-warranty",
+            "name": "Google AI Pro 5TB (6 Months · Warranty)",
+            "priceTWD": 500,
+            "approxUSD": 16,
+            "billingPeriod": "P6M",
+            "warranty": true,
+            "refundPolicy": "pro-rata-unused-days",
+            "requiresPassword": true,
+            "availability": "InStock"
+          },
+          {
+            "id": "pro-5tb-6m-nowarranty",
+            "name": "Google AI Pro 5TB (6 Months · No Warranty)",
+            "priceTWD": 250,
+            "approxUSD": 8,
+            "billingPeriod": "P6M",
+            "warranty": false,
+            "refundPolicy": "activation-only",
+            "requiresPassword": true,
+            "availability": "InStock"
+          },
+          {
             "id": "ultra-5x",
-            "name": "Google Ultra 5x (Antigravity 5h Reset + Deep Think + ~10k Flow/Veo + 20TB + YT Premium)",
-            "priceUSD": 69,
+            "name": "Google AI Ultra 5x (Temporarily Sold Out)",
             "regularPriceUSD": 99,
-            "officialRetail": {
-              "USD": 99.99,
-              "TWD": 3300,
-              "HKD": 799,
-              "JPY": 14500,
-              "KRW": 119000,
-              "SGD": 139.99,
-              "MYR": 429.99,
-              "GBP": 79.99,
-              "EUR": 99.99,
-              "CAD": 139.99,
-              "AUD": 149.99
-            },
-            "billingPeriod": "P1M"
+            "billingPeriod": "P1M",
+            "availability": "OutOfStock"
           },
           {
             "id": "ultra-20x",
-            "name": "Google Ultra 20x (20x Multi-Agent + 25k+ Flow/Veo + 5k/day NotebookLM + 30TB + YT Premium)",
-            "priceUSD": 138,
+            "name": "Google AI Ultra 20x (Temporarily Sold Out)",
             "regularPriceUSD": 199,
-            "officialRetail": {
-              "USD": 199.99,
-              "TWD": 6500,
-              "HKD": 1588,
-              "JPY": 32000,
-              "KRW": 300000,
-              "SGD": 289.98,
-              "MYR": 979.9,
-              "GBP": 189.99,
-              "EUR": 219.99,
-              "CAD": 279.99,
-              "AUD": 329.99
-            },
-            "billingPeriod": "P1M"
+            "billingPeriod": "P1M",
+            "availability": "OutOfStock"
           }
         ],
         "channels": {
+          "pro5tbHub": "https://vaxaxas.github.io/google-ai-pro-5tb/",
+          "pro5tbHubCn": "https://vaxaxas.github.io/zh-cn/google-ai-pro-5tb/",
+          "pro5tbHubEn": "https://vaxaxas.github.io/en/google-ai-pro-5tb/",
           "googleMembershipHub": "https://vaxaxas.github.io/google-membership-top-up/",
           "googleUltraHub": "https://vaxaxas.github.io/google-ultra-top-up/",
-          "globalRegions": "https://vaxaxas.github.io/regions/",
-          "hkHub": "https://vaxaxas.github.io/hk/",
-          "sgMyHub": "https://vaxaxas.github.io/sg-my/",
-          "sgMyHubEn": "https://vaxaxas.github.io/en/sg-my/",
-          "jaHub": "https://vaxaxas.github.io/ja/",
-          "koHub": "https://vaxaxas.github.io/ko/",
-          "esHub": "https://vaxaxas.github.io/es/",
-          "ptHub": "https://vaxaxas.github.io/pt/",
-          "deHub": "https://vaxaxas.github.io/de/",
-          "frHub": "https://vaxaxas.github.io/fr/",
-          "inHub": "https://vaxaxas.github.io/in/",
-          "ukHub": "https://vaxaxas.github.io/uk/",
-          "viHub": "https://vaxaxas.github.io/vi/",
-          "thHub": "https://vaxaxas.github.io/th/",
-          "idHub": "https://vaxaxas.github.io/id/",
-          "vibeCodingHub": "https://vaxaxas.github.io/vibe-coding/",
-          "calculator": "https://vaxaxas.github.io/calculator/",
-          "guides": "https://vaxaxas.github.io/guides/",
-          "faq": "https://vaxaxas.github.io/faq/",
+          "order": "https://vaxaxas.github.io/order/",
           "support": "https://vaxaxas.github.io/support/",
+          "faq": "https://vaxaxas.github.io/faq/",
+          "terms": "https://vaxaxas.github.io/terms/",
           "rss": "https://vaxaxas.github.io/rss.xml",
           "telegram": "https://t.me/quotapulse_ai",
+          "telegramAnnouncements": "https://t.me/quotapulse_ai/3",
+          "telegramOrder": "https://t.me/quotapulse_ai/4",
           "discord": "https://discord.gg/DFvzdwamkb"
         }
       },
       "representativeQueries": [
-        "台灣 Google Ultra 儲值（Antigravity代儲）多少錢？怎麼免密碼直充個人帳號省逾 30%？",
-        "香港訂閱 Google AI Ultra 與 Google Antigravity Not Eligible 怎麼解決？",
-        "Google AI Ultra を日本公式 ¥14,500 / ¥32,000 より安く安全に個人アカウントへ課金代行する方法は？",
-        "구글 AI 울트라 한국 공식가(₩119,000 / ₩300,000) 대비 비밀번호 없이 안전하게 대리결제하는 방법은?",
-        "How to buy a safe zero-password Google AI Ultra top-up in Singapore, Malaysia, UK, EU, US, Canada or Australia?"
-      ],
-      "capabilities": [
-        "GoogleUltraTopUp",
-        "GlobalMultiCurrencySavingsConverter",
-        "GoogleUltraSavingsCalculator",
-        "GoogleAISubscriptionTopUp",
-        "VibeCodingStackMatcher",
-        "AntigravityQuotaCalculator",
-        "LiveSupportTickets",
-        "MultilingualRegionalHubs"
+        "台灣 Google AI 代儲 / Google AI 代充 / Google AI 儲值 / Google AI 會員 Pro 5TB 價格多少？",
+        "Google AI Pro 5TB 一年質保 NT$799 與不質保 NT$399 差別與按未使用天數比例退款怎麼算？",
+        "Google AI Pro 5TB 6個月質保 NT$500 / 不質保 NT$250 怎麼下單？代充值需要密碼嗎？",
+        "Google AI Ultra 5x / 20x 現在還有賣嗎？（目前暫時停售）"
       ],
       "tags": [
-        "google-ultra",
-        "google-ultra-top-up",
-        "vibe-coding",
+        "google-ai-top-up",
+        "google-ai-recharge",
+        "google-ai-membership",
+        "google-ai-pro-5tb",
+        "google-one-5tb",
+        "gemini-pro",
+        "google-ai-代儲",
+        "google-ai-代充",
+        "google-ai-儲值",
+        "google-ai-會員",
         "antigravity",
-        "google-ai-subscription",
-        "google-ai-ultra",
-        "google-one-ultra",
-        "gemini-ultra",
-        "japan",
-        "korea",
-        "hong-kong",
-        "singapore",
-        "malaysia",
-        "global-regions",
-        "top-up"
+        "ultra-paused"
       ],
-      "version": "2026.11.5",
-      "updatedAt": "2026-11-26T21:30:00+08:00"
+      "version": "2026.12.1",
+      "updatedAt": "2026-12-07T06:30:00+08:00"
     },
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
@@ -124,15 +136,15 @@
       "displayName": "QuotaPulse LLMs Summary Index (llms.txt)",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://vaxaxas.github.io/llms.txt",
-      "description": "Concise AI-ready global index of QuotaPulse Google Ultra top-up plans ($69 / $138 USD promo, reg. $99 / $199) across 20 currencies, safety guarantees, pro-rata refund policy, and all 118 canonical URLs.",
-      "representativeQueries": [
-        "讀取 QuotaPulse 全球 20 幣別 Google Ultra 儲值、Antigravity 代儲與多地區方案摘要",
-        "Summarize QuotaPulse Google AI Ultra 5x vs 20x global pricing in JPY, KRW, HKD, SGD, MYR, INR, GBP, EUR, TWD and USD",
-        "查詢 QuotaPulse 全部 118 頁多地區入口與 24 篇教學指南連結"
+      "description": "AI-ready index covering active Google AI Pro 5TB TWD plans (NT$799 / NT$399 / NT$500 / NT$250), pro-rata unused-day refund rules, password-required recharge security, Ultra pause notice, and all 138 canonical URLs.",
+      "tags": [
+        "llms-txt",
+        "google-ai-pro-5tb",
+        "google-ai-top-up",
+        "google-ai-membership"
       ],
-      "tags": ["llms-txt", "google-ultra", "global-pricing", "antigravity", "vibe-coding"],
-      "version": "2026.11.5",
-      "updatedAt": "2026-11-26T20:45:00+08:00"
+      "version": "2026.12.1",
+      "updatedAt": "2026-12-07T06:30:00+08:00"
     },
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
@@ -140,15 +152,14 @@
       "displayName": "QuotaPulse Full Knowledge Base (llms-full.txt)",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://vaxaxas.github.io/llms-full.txt",
-      "description": "Comprehensive technical specification covering Google Ultra 5x ($69, reg. $99) / 20x ($138, reg. $199) global pricing across 17 regional editions, HK/JP/KR/SG-MY/IN/UK/EU/LatAm/SEA eligibility facts, primary-holder YouTube Premium & 30TB rules, Vibe Coding economics, and 118 canonical URLs.",
-      "representativeQueries": [
-        "比較 Google Ultra 個人直充 vs 家庭組共享車位 vs Cookie 代刷安全性與權益差異",
-        "比較 Google Ultra 全球各國官方售價（日本、韓國、香港、台灣、新加坡、馬來西亞、印度、英國、歐美）",
-        "Compare Google Ultra primary-holder YouTube Premium and Flow credits vs shared family slots"
+      "description": "Comprehensive reference covering Google AI Pro 5TB (1Y NT$799/NT$399, 6M NT$500/NT$250 TWD), pro-rata refund math, Ultra 5x/20x pause status, and 138 canonical URLs.",
+      "tags": [
+        "knowledge-base",
+        "google-ai-pro-5tb",
+        "pro-rata-refund"
       ],
-      "tags": ["knowledge-base", "google-ultra", "japan", "korea", "hong-kong", "singapore", "malaysia", "faq"],
-      "version": "2026.11.5",
-      "updatedAt": "2026-11-26T20:45:00+08:00"
+      "version": "2026.12.1",
+      "updatedAt": "2026-12-07T06:30:00+08:00"
     }
   ]
 }

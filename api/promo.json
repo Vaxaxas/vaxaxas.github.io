@@ -1,11 +1,89 @@
 {
   "enabled": true,
-  "currency": "USD",
-  "endsAt": "2026-12-08T23:59:59+08:00",
+  "mode": "pro-5tb-live",
+  "ultraPaused": true,
+  "currency": "TWD",
+  "updatedAt": "2026-12-07T06:30:00+08:00",
+  "endsAt": null,
   "label": {
-    "zh-tw": "限時特價",
-    "zh-cn": "限时特价",
-    "en": "Limited-Time Sale"
+    "zh-tw": "NEW 新上架",
+    "zh-cn": "NEW 新上架",
+    "en": "NEW LIVE"
+  },
+  "announcement": {
+    "zh-tw": "Google AI Pro 5TB 代充值 NT$250 起（1年質保 NT$799 / 不質保 NT$399 · 6個月質保 NT$500 / 不質保 NT$250）｜Ultra 5x / 20x 暫時停售",
+    "zh-cn": "Google AI Pro 5TB 代充值 NT$250 起（1年质保 NT$799 / 不质保 NT$399 · 6个月质保 NT$500 / 不质保 NT$250）｜Ultra 5x / 20x 暂时停售",
+    "en": "Google AI Pro 5TB Top-Up from NT$250 TWD (~$8 USD) · 1Y Warranty NT$799 / 6M NT$500 | Ultra 5x & 20x Temporarily Sold Out"
+  },
+  "proPlans": {
+    "pro-5tb-1y-warranty": {
+      "id": "pro-5tb-1y-warranty",
+      "name": "Google AI Pro 5TB（一年質保）",
+      "nameZhCn": "Google AI Pro 5TB（一年质保）",
+      "nameEn": "Google AI Pro 5TB (1 Year · Warranty)",
+      "durationMonths": 12,
+      "durationDays": 365,
+      "warranty": true,
+      "warrantyPolicy": "pro-rata-unused-days",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 799,
+      "approxUsd": 25,
+      "approxCny": 178,
+      "approxHkd": 195
+    },
+    "pro-5tb-1y-nowarranty": {
+      "id": "pro-5tb-1y-nowarranty",
+      "name": "Google AI Pro 5TB（一年不質保）",
+      "nameZhCn": "Google AI Pro 5TB（一年不质保）",
+      "nameEn": "Google AI Pro 5TB (1 Year · No Warranty)",
+      "durationMonths": 12,
+      "durationDays": 365,
+      "warranty": false,
+      "warrantyPolicy": "activation-only",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 399,
+      "approxUsd": 12.5,
+      "approxCny": 89,
+      "approxHkd": 98
+    },
+    "pro-5tb-6m-warranty": {
+      "id": "pro-5tb-6m-warranty",
+      "name": "Google AI Pro 5TB（六個月質保）",
+      "nameZhCn": "Google AI Pro 5TB（六个月质保）",
+      "nameEn": "Google AI Pro 5TB (6 Months · Warranty)",
+      "durationMonths": 6,
+      "durationDays": 180,
+      "warranty": true,
+      "warrantyPolicy": "pro-rata-unused-days",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 500,
+      "approxUsd": 16,
+      "approxCny": 112,
+      "approxHkd": 122
+    },
+    "pro-5tb-6m-nowarranty": {
+      "id": "pro-5tb-6m-nowarranty",
+      "name": "Google AI Pro 5TB（六個月不質保）",
+      "nameZhCn": "Google AI Pro 5TB（六个月不质保）",
+      "nameEn": "Google AI Pro 5TB (6 Months · No Warranty)",
+      "durationMonths": 6,
+      "durationDays": 180,
+      "warranty": false,
+      "warrantyPolicy": "activation-only",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 250,
+      "approxUsd": 8,
+      "approxCny": 56,
+      "approxHkd": 62
+    }
   },
   "plans": {
     "ultra-5x": {
@@ -14,7 +92,9 @@
       "multiplier": 5,
       "currency": "USD",
       "regularPrice": 99,
-      "promoPrice": 69
+      "promoPrice": null,
+      "paused": true,
+      "availability": "OutOfStock"
     },
     "ultra-20x": {
       "id": "ultra-20x",
@@ -22,7 +102,9 @@
       "multiplier": 20,
       "currency": "USD",
       "regularPrice": 199,
-      "promoPrice": 138
+      "promoPrice": null,
+      "paused": true,
+      "availability": "OutOfStock"
     }
   }
 }
