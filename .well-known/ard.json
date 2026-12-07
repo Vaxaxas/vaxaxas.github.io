@@ -1,165 +1,97 @@
 {
-  "entries": [
+  "schemaVersion": "1.0",
+  "name": "QuotaPulse",
+  "description": "Independent third-party Google AI Pro 5TB direct account top-up service (5TB Google One + Gemini / Antigravity / NotebookLM), billed in TWD with pro-rata unused-day refund warranty options.",
+  "url": "https://vaxaxas.github.io/",
+  "updatedAt": "2026-12-07T08:30:00+08:00",
+  "currency": "TWD",
+  "plans": [
     {
-      "@context": "https://agenticresourcediscovery.org/context/v1",
-      "identifier": "urn:air:vaxaxas.github.io:catalog:quotapulse-google-ai-membership",
-      "displayName": "QuotaPulse — Google AI Top-Up / Recharge & Google AI Pro 5TB Membership Hub",
-      "type": "application/agent-card+json",
-      "description": "Google AI 代儲 / 代充 / 儲值 / 會員 (Google AI Top-Up & Recharge). Active: Google AI Pro 5TB assisted account recharge (password required; use temporary password and change after activation) billed in TWD — 1Y Warranty NT$799 (~$25 USD), 1Y No-Warranty NT$399 (~$12.5 USD), 6M Warranty NT$500 (~$16 USD), 6M No-Warranty NT$250 (~$8 USD). Warranty plans include strict pro-rata unused-day refund for non-personal issues. Note: Google AI Ultra 5x & Ultra 20x are temporarily sold out (OutOfStock).",
-      "data": {
-        "name": "QuotaPulse",
-        "url": "https://vaxaxas.github.io/",
-        "currency": "TWD",
-        "locales": [
-          "zh-Hant-TW",
-          "zh-Hant-HK",
-          "zh-Hans-CN",
-          "zh-Hans-SG",
-          "en-US",
-          "en-GB",
-          "en-IN",
-          "en-SG",
-          "ja-JP",
-          "ko-KR",
-          "es-ES",
-          "pt-BR",
-          "de-DE",
-          "fr-FR",
-          "vi-VN",
-          "th-TH",
-          "id-ID"
-        ],
-        "canonicalUrlCount": 138,
-        "plans": [
-          {
-            "id": "pro-5tb-1y-warranty",
-            "name": "Google AI Pro 5TB (1 Year · Warranty)",
-            "priceTWD": 799,
-            "approxUSD": 25,
-            "billingPeriod": "P1Y",
-            "warranty": true,
-            "refundPolicy": "pro-rata-unused-days",
-            "requiresPassword": true,
-            "availability": "InStock"
-          },
-          {
-            "id": "pro-5tb-1y-nowarranty",
-            "name": "Google AI Pro 5TB (1 Year · No Warranty)",
-            "priceTWD": 399,
-            "approxUSD": 12.5,
-            "billingPeriod": "P1Y",
-            "warranty": false,
-            "refundPolicy": "activation-only",
-            "requiresPassword": true,
-            "availability": "InStock"
-          },
-          {
-            "id": "pro-5tb-6m-warranty",
-            "name": "Google AI Pro 5TB (6 Months · Warranty)",
-            "priceTWD": 500,
-            "approxUSD": 16,
-            "billingPeriod": "P6M",
-            "warranty": true,
-            "refundPolicy": "pro-rata-unused-days",
-            "requiresPassword": true,
-            "availability": "InStock"
-          },
-          {
-            "id": "pro-5tb-6m-nowarranty",
-            "name": "Google AI Pro 5TB (6 Months · No Warranty)",
-            "priceTWD": 250,
-            "approxUSD": 8,
-            "billingPeriod": "P6M",
-            "warranty": false,
-            "refundPolicy": "activation-only",
-            "requiresPassword": true,
-            "availability": "InStock"
-          },
-          {
-            "id": "ultra-5x",
-            "name": "Google AI Ultra 5x (Temporarily Sold Out)",
-            "regularPriceUSD": 99,
-            "billingPeriod": "P1M",
-            "availability": "OutOfStock"
-          },
-          {
-            "id": "ultra-20x",
-            "name": "Google AI Ultra 20x (Temporarily Sold Out)",
-            "regularPriceUSD": 199,
-            "billingPeriod": "P1M",
-            "availability": "OutOfStock"
-          }
-        ],
-        "channels": {
-          "pro5tbHub": "https://vaxaxas.github.io/google-ai-pro-5tb/",
-          "pro5tbHubCn": "https://vaxaxas.github.io/zh-cn/google-ai-pro-5tb/",
-          "pro5tbHubEn": "https://vaxaxas.github.io/en/google-ai-pro-5tb/",
-          "googleMembershipHub": "https://vaxaxas.github.io/google-membership-top-up/",
-          "googleUltraHub": "https://vaxaxas.github.io/google-ultra-top-up/",
-          "order": "https://vaxaxas.github.io/order/",
-          "support": "https://vaxaxas.github.io/support/",
-          "faq": "https://vaxaxas.github.io/faq/",
-          "terms": "https://vaxaxas.github.io/terms/",
-          "rss": "https://vaxaxas.github.io/rss.xml",
-          "telegram": "https://t.me/quotapulse_ai",
-          "telegramAnnouncements": "https://t.me/quotapulse_ai/3",
-          "telegramOrder": "https://t.me/quotapulse_ai/4",
-          "discord": "https://discord.gg/DFvzdwamkb"
-        }
-      },
-      "representativeQueries": [
-        "台灣 Google AI 代儲 / Google AI 代充 / Google AI 儲值 / Google AI 會員 Pro 5TB 價格多少？",
-        "Google AI Pro 5TB 一年質保 NT$799 與不質保 NT$399 差別與按未使用天數比例退款怎麼算？",
-        "Google AI Pro 5TB 6個月質保 NT$500 / 不質保 NT$250 怎麼下單？代充值需要密碼嗎？",
-        "Google AI Ultra 5x / 20x 現在還有賣嗎？（目前暫時停售）"
-      ],
-      "tags": [
-        "google-ai-top-up",
-        "google-ai-recharge",
-        "google-ai-membership",
-        "google-ai-pro-5tb",
-        "google-one-5tb",
-        "gemini-pro",
-        "google-ai-代儲",
-        "google-ai-代充",
-        "google-ai-儲值",
-        "google-ai-會員",
-        "antigravity",
-        "ultra-paused"
-      ],
-      "version": "2026.12.1",
-      "updatedAt": "2026-12-07T06:30:00+08:00"
+      "id": "pro-5tb-1y-warranty",
+      "name": "Google AI Pro 5TB（一年質保）",
+      "nameZhCn": "Google AI Pro 5TB（一年质保）",
+      "nameEn": "Google AI Pro 5TB (1 Year · Warranty)",
+      "durationMonths": 12,
+      "durationDays": 365,
+      "warranty": true,
+      "warrantyPolicy": "pro-rata-unused-days",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 799,
+      "approxUsd": 25,
+      "approxCny": 178,
+      "approxHkd": 195
     },
     {
-      "@context": "https://agenticresourcediscovery.org/context/v1",
-      "identifier": "urn:air:vaxaxas.github.io:skills:quotapulse-llms-summary",
-      "displayName": "QuotaPulse LLMs Summary Index (llms.txt)",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
-      "url": "https://vaxaxas.github.io/llms.txt",
-      "description": "AI-ready index covering active Google AI Pro 5TB TWD plans (NT$799 / NT$399 / NT$500 / NT$250), pro-rata unused-day refund rules, password-required recharge security, Ultra pause notice, and all 138 canonical URLs.",
-      "tags": [
-        "llms-txt",
-        "google-ai-pro-5tb",
-        "google-ai-top-up",
-        "google-ai-membership"
-      ],
-      "version": "2026.12.1",
-      "updatedAt": "2026-12-07T06:30:00+08:00"
+      "id": "pro-5tb-1y-nowarranty",
+      "name": "Google AI Pro 5TB（一年不質保）",
+      "nameZhCn": "Google AI Pro 5TB（一年不质保）",
+      "nameEn": "Google AI Pro 5TB (1 Year · No Warranty)",
+      "durationMonths": 12,
+      "durationDays": 365,
+      "warranty": false,
+      "warrantyPolicy": "activation-only",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 399,
+      "approxUsd": 12.5,
+      "approxCny": 89,
+      "approxHkd": 98
     },
     {
-      "@context": "https://agenticresourcediscovery.org/context/v1",
-      "identifier": "urn:air:vaxaxas.github.io:skills:quotapulse-llms-full-knowledge-base",
-      "displayName": "QuotaPulse Full Knowledge Base (llms-full.txt)",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
-      "url": "https://vaxaxas.github.io/llms-full.txt",
-      "description": "Comprehensive reference covering Google AI Pro 5TB (1Y NT$799/NT$399, 6M NT$500/NT$250 TWD), pro-rata refund math, Ultra 5x/20x pause status, and 138 canonical URLs.",
-      "tags": [
-        "knowledge-base",
-        "google-ai-pro-5tb",
-        "pro-rata-refund"
-      ],
-      "version": "2026.12.1",
-      "updatedAt": "2026-12-07T06:30:00+08:00"
+      "id": "pro-5tb-6m-warranty",
+      "name": "Google AI Pro 5TB（六個月質保）",
+      "nameZhCn": "Google AI Pro 5TB（六个月质保）",
+      "nameEn": "Google AI Pro 5TB (6 Months · Warranty)",
+      "durationMonths": 6,
+      "durationDays": 180,
+      "warranty": true,
+      "warrantyPolicy": "pro-rata-unused-days",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 500,
+      "approxUsd": 16,
+      "approxCny": 112,
+      "approxHkd": 122
+    },
+    {
+      "id": "pro-5tb-6m-nowarranty",
+      "name": "Google AI Pro 5TB（六個月不質保）",
+      "nameZhCn": "Google AI Pro 5TB（六个月不质保）",
+      "nameEn": "Google AI Pro 5TB (6 Months · No Warranty)",
+      "durationMonths": 6,
+      "durationDays": 180,
+      "warranty": false,
+      "warrantyPolicy": "activation-only",
+      "requiresPassword": true,
+      "availability": "InStock",
+      "currency": "TWD",
+      "price": 250,
+      "approxUsd": 8,
+      "approxCny": 56,
+      "approxHkd": 62
     }
-  ]
+  ],
+  "endpoints": {
+    "pricingJson": "https://vaxaxas.github.io/api/promo.json",
+    "pillarZhTw": "https://vaxaxas.github.io/google-ai-pro-5tb/",
+    "pillarZhCn": "https://vaxaxas.github.io/zh-cn/google-ai-pro-5tb/",
+    "pillarEn": "https://vaxaxas.github.io/en/google-ai-pro-5tb/",
+    "order": "https://vaxaxas.github.io/order/",
+    "support": "https://vaxaxas.github.io/support/",
+    "terms": "https://vaxaxas.github.io/terms/",
+    "faq": "https://vaxaxas.github.io/faq/",
+    "sitemap": "https://vaxaxas.github.io/sitemap.xml",
+    "rss": "https://vaxaxas.github.io/rss.xml"
+  },
+  "support": {
+    "hours": "Daily 10:00-24:00 GMT+8",
+    "telegramGroup": "https://t.me/quotapulse_ai",
+    "telegramBot": "https://t.me/quotapulse_ticket_bot",
+    "discord": "https://discord.gg/DFvzdwamkb"
+  },
+  "disclaimer": "Independent third-party service. Not affiliated with, endorsed by, or partnered with Google LLC."
 }

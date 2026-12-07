@@ -33,14 +33,15 @@
       sharePrompt: "請手動複製以下估算結果：",
       rec6m: "Google AI Pro 5TB｜6 個月質保 NT$500（不質保 NT$250）",
       rec1y: "Google AI Pro 5TB｜1 年質保 NT$799（不質保 NT$399）",
+      recMulti: "Google AI Pro 5TB｜1 年質保 NT$799（建議多組帳號分流）",
       whyLight: (u) =>
-        `你的每週用量強度約 ${u} 單位，適合先入手 Google AI Pro 5TB（6 個月質保 NT$500 / 不質保 NT$250，或 1 年質保 NT$799）。⚠️ 代充值需提供帳號密碼（建議使用臨時密碼並於開通後立即更改）；質保版按未使用天數比例退款。`,
+        `你的每週用量強度約 ${u} 單位，適合先入手 Google AI Pro 5TB 6 個月方案（質保 NT$500 / 不質保 NT$250，均含 5TB Google One 空間）。質保版按未使用天數比例退款；代充值需提供帳號密碼（建議使用臨時密碼並於開通後立即更改）。`,
       whyMid: (u) =>
-        `你的每週用量強度約 ${u} 單位（約 Pro 的 ${u} 倍）。目前 Ultra 5x／20x 暫時停售，推薦改選現貨 Google AI Pro 5TB（1 年質保 NT$799 最划算，按未使用天數比例退款；另提供不質保 NT$399）。⚠️ 代充值需提供帳號密碼。`,
+        `你的每週用量強度約 ${u} 單位，最推薦直接選「Google AI Pro 5TB 1 年質保版 NT$799」（平均每月約 NT$67，含 365 天按未使用天數比例退款）；若追求最低入手價可選 1 年不質保 NT$399（僅保首次開通）。代充值需提供臨時密碼。`,
       whyHeavy: (u) =>
-        `你的每週用量強度約 ${u} 單位，原本對應 Ultra 5x／20x，但 Ultra 系列目前暫時停售。建議先訂購 Google AI Pro 5TB（1 年質保 NT$799 / 6 個月質保 NT$500，代充值需密碼）或多帳號分流，並加入 Telegram／Discord 等待 Ultra 補貨通知。`,
+        `你的每週用量強度約 ${u} 單位（高頻多 Agent／大量雲端專案需求），推薦訂購「Google AI Pro 5TB 1 年質保版 NT$799」並視專案數量搭配 2 組以上帳號分流，兼顧 5TB 獨立空間與全期按未使用天數比例退款保障。`,
       shareTpl: (u, name, url) =>
-        `我的 Google AI / Antigravity 每週用量強度是 ${u} 單位，目前可選方案：${name}\n免費試算 👉 ${url}`,
+        `我的 Google AI / Antigravity 每週用量強度是 ${u} 單位，推薦方案：${name}\n免費試算 👉 ${url}`,
     },
     "zh-cn": {
       shareBtn: "复制结果分享",
@@ -49,14 +50,15 @@
       sharePrompt: "请手动复制以下估算结果：",
       rec6m: "Google AI Pro 5TB｜6 个月质保 NT$500（不质保 NT$250）",
       rec1y: "Google AI Pro 5TB｜1 年质保 NT$799（不质保 NT$399）",
+      recMulti: "Google AI Pro 5TB｜1 年质保 NT$799（建议多账号分流）",
       whyLight: (u) =>
-        `你的每周用量强度约 ${u} 单位，适合先入手 Google AI Pro 5TB（6 个月质保 NT$500 / 不质保 NT$250，或 1 年质保 NT$799）。⚠️ 代充值需提供账号密码（建议使用临时密码并在开通后立即修改）；质保版按未使用天数比例退款。`,
+        `你的每周用量强度约 ${u} 单位，适合先入手 Google AI Pro 5TB 6 个月套餐（质保 NT$500 / 不质保 NT$250，均含 5TB Google One 空间）。质保版按未使用天数比例退款；代充值需提供账号密码（建议使用临时密码并在开通后立即修改）。`,
       whyMid: (u) =>
-        `你的每周用量强度约 ${u} 单位（约 Pro 的 ${u} 倍）。目前 Ultra 5x／20x 暂时停售，推荐改选现货 Google AI Pro 5TB（1 年质保 NT$799 最划算，按未使用天数比例退款；另提供不质保 NT$399）。⚠️ 代充值需提供账号密码。`,
+        `你的每周用量强度约 ${u} 单位，最推荐直接选「Google AI Pro 5TB 1 年质保版 NT$799」（约 ¥178 RMB，含 365 天按未使用天数比例退款）；预算优先可选 1 年不质保 NT$399（仅保首次开通）。代充值需提供临时密码。`,
       whyHeavy: (u) =>
-        `你的每周用量强度约 ${u} 单位，原本对应 Ultra 5x／20x，但 Ultra 系列目前暂时停售。建议先订购 Google AI Pro 5TB（1 年质保 NT$799 / 6 个月质保 NT$500，代充值需密码）或多账号分流，并加入 Telegram／Discord 等待 Ultra 补货通知。`,
+        `你的每周用量强度约 ${u} 单位（高频多 Agent／大文件项目需求），推荐订购「Google AI Pro 5TB 1 年质保版 NT$799」并按需搭配 2 个以上账号分流，兼顾 5TB 独立云端空间与全期按未使用天数比例退款保障。`,
       shareTpl: (u, name, url) =>
-        `我的 Google AI / Antigravity 每周用量强度是 ${u} 单位，目前可选方案：${name}\n免费测算 👉 ${url}`,
+        `我的 Google AI / Antigravity 每周用量强度是 ${u} 单位，推荐方案：${name}\n免费测算 👉 ${url}`,
     },
     en: {
       shareBtn: "Copy result to share",
@@ -65,14 +67,15 @@
       sharePrompt: "Copy your quota estimate below:",
       rec6m: "Google AI Pro 5TB — 6M Warranty NT$500 (No Warranty NT$250)",
       rec1y: "Google AI Pro 5TB — 1Y Warranty NT$799 (No Warranty NT$399)",
+      recMulti: "Google AI Pro 5TB — 1Y Warranty NT$799 (2+ seats recommended)",
       whyLight: (u) =>
-        `Estimated weekly intensity: ~${u} units. Start with Google AI Pro 5TB (6M Warranty NT$500 ≈ $16 USD / No Warranty NT$250 ≈ $8 USD, or 1Y Warranty NT$799 ≈ $25 USD). Note: Top-up requires account password (use a temporary password and change it after activation). Warranty plans include pro-rata unused-day refunds.`,
+        `Estimated weekly intensity: ~${u} units. Start with Google AI Pro 5TB 6-Month plan (Warranty NT$500 ≈ $16 USD / No Warranty NT$250 ≈ $8 USD, includes 5TB Google One). Warranty plans include pro-rata unused-day refunds. Top-up requires a temporary password (change right after activation).`,
       whyMid: (u) =>
-        `Estimated weekly intensity: ~${u} units (~${u}x Pro). Ultra 5x & 20x are temporarily sold out — choose in-stock Google AI Pro 5TB (1Y Warranty NT$799 ≈ $25 USD with pro-rata unused-day refund, or No Warranty NT$399 ≈ $12.5 USD). Note: Top-up requires account password.`,
+        `Estimated weekly intensity: ~${u} units. Best value: Google AI Pro 5TB 1-Year Warranty at NT$799 (~$25 USD, ~NT$67/mo with 365-day pro-rata unused-day refund), or No Warranty at NT$399 (~$12.5 USD, activation only). Temporary password required for top-up.`,
       whyHeavy: (u) =>
-        `Estimated weekly intensity: ~${u} units (normally Ultra tier, which is temporarily sold out). We recommend in-stock Google AI Pro 5TB (1Y Warranty NT$799 / 6M NT$500 TWD; password required for top-up) or multiple seats, and join Telegram/Discord for Ultra restock alerts.`,
+        `Estimated weekly intensity: ~${u} units (heavy multi-agent or large-storage workflow). We recommend Google AI Pro 5TB 1-Year Warranty (NT$799 ≈ $25 USD/seat) with 2+ accounts to split workloads, each with 5TB Google One and pro-rata unused-day refund coverage.`,
       shareTpl: (u, name, url) =>
-        `My Google AI / Antigravity weekly usage intensity is ${u} units — available plan: ${name}\nEstimate yours 👉 ${url}`,
+        `My Google AI / Antigravity weekly usage intensity is ${u} units — recommended plan: ${name}\nEstimate yours 👉 ${url}`,
     },
   }[loc] || {};
 
@@ -97,7 +100,7 @@
       why = COPY.whyLight(uStr);
     } else if (rounded > 5) {
       planId = "pro-5tb-1y-warranty";
-      title = COPY.rec1y;
+      title = COPY.recMulti;
       why = COPY.whyHeavy(uStr);
     }
 

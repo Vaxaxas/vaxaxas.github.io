@@ -30,8 +30,6 @@
     "pro-5tb-6m-nowarranty": { id: "pro-5tb-6m-nowarranty", name: "Google AI Pro 5TB（六個月不質保）", nameZhCn: "Google AI Pro 5TB（六个月不质保）", nameEn: "Google AI Pro 5TB (6M · No Warranty)", durationMonths: 6, durationDays: 180, warranty: false, requiresPassword: true, availability: "InStock", currency: "TWD", price: 250, approxUsd: 8, approxCny: 56, approxHkd: 62 },
   };
 
-  const PAUSED_LABEL =
-    loc === "en" ? "Temporarily Sold Out" : loc === "zh-cn" ? "暂时停售" : "暫時停售";
   const MOBILE_CTA_TEXT =
     loc === "en"
       ? "Order Pro 5TB · NT$250+"
@@ -47,32 +45,17 @@
     const src = raw || initialPromo || {};
     const proPlans = src.proPlans || DEFAULT_PRO;
     const proList = Object.values(proPlans);
-    const ultraPaused = src.ultraPaused !== false;
-    const rawUltra = (src && src.plans) || (initialPromo && initialPromo.plans) || {};
-    const plans = {};
-    ["ultra-5x", "ultra-20x"].forEach((id) => {
-      const u = rawUltra[id] || { id, name: id === "ultra-5x" ? "Ultra 5x" : "Ultra 20x", multiplier: id === "ultra-5x" ? 5 : 20, regularPrice: id === "ultra-5x" ? 99 : 199 };
-      plans[id] = {
-        ...u,
-        currency: "USD",
-        price: u.regularPrice,
-        onSale: false,
-        paused: ultraPaused || Boolean(u.paused),
-        availability: ultraPaused || u.paused ? "OutOfStock" : "InStock",
-      };
-    });
-    const labels = src.label || { "zh-tw": "NEW 新上架", "zh-cn": "NEW 新上架", en: "NEW LIVE" };
+    const labels = src.label || { "zh-tw": "現貨供應", "zh-cn": "现货供应", en: "IN STOCK" };
     return {
       active: true,
-      mode: "pro-5tb-live",
-      ultraPaused,
+      mode: "pro-5tb-only",
       locale: loc,
       currency: "TWD",
-      label: labels[loc] || labels["zh-tw"] || "NEW",
+      label: labels[loc] || labels["zh-tw"] || "IN STOCK",
       proPlans,
       proList,
-      plans,
-      planList: Object.values(plans),
+      plans: proPlans,
+      planList: proList,
       minTwdPrice: Math.min(...proList.map((p) => Number(p.price) || 250)),
       endsAt: null,
       endMs: NaN,
@@ -81,8 +64,6 @@
   };
 
   let state = buildState(initialPromo);
-
-  // Never hide the announcement bar due to legacy promo-expired script
   document.documentElement.classList.remove("promo-expired");
 
   const applyChrome = () => {
@@ -120,7 +101,6 @@
       const k = a.getAttribute("data-chrome-link");
       if (k === "plans" && dict.nav) { a.setAttribute("href", prefix + "/#plans"); a.textContent = dict.nav.plans; }
       else if (k === "pro5tb") { a.setAttribute("href", prefix + "/google-ai-pro-5tb/"); a.textContent = loc === "en" ? "Pro 5TB" : "Pro 5TB 代充"; }
-      else if (k === "ultra" && dict.nav) { a.setAttribute("href", prefix + "/google-ultra-top-up/"); a.textContent = dict.nav.ultra; }
       else if (k === "member") { a.setAttribute("href", prefix + "/google-membership-top-up/"); a.textContent = loc === "en" ? "AI Membership" : loc === "zh-cn" ? "会员充值" : "會員儲值"; }
       else if (k === "vibe" && dict.nav) { a.setAttribute("href", prefix + "/vibe-coding/"); a.textContent = dict.nav.vibe; }
       else if (k === "calc" && dict.nav) { a.setAttribute("href", prefix + "/calculator/"); a.textContent = dict.nav.calc; }
@@ -155,14 +135,6 @@
     if (isLangAwareSubpage) {
       const mob = document.querySelector("[data-promo-mobile-cta]");
       if (mob) mob.textContent = MOBILE_CTA_TEXT;
-    }
-    if (st.ultraPaused) {
-      document.querySelectorAll('[data-inline-price="ultra-5x"], [data-inline-price="ultra-20x"]').forEach((el) => {
-        el.classList.remove("inline-sale");
-        if (!/停售|Sold Out|一時停止|일시 품절|Paused|Agotado|Esgotado|Pausiert|Suspendu|Tạm ngưng|หยุดจำหน่าย|Dihentikan/i.test(el.textContent || "")) {
-          el.textContent = PAUSED_LABEL;
-        }
-      });
     }
     subs.forEach((fn) => { try { fn(st); } catch {} });
     window.dispatchEvent(new CustomEvent("qp:promo", { detail: st }));
@@ -204,7 +176,6 @@
 
   window.__QP_PROMO__._boot();
 
-  // Save non-sensitive UTM attribution for order analytics
   try {
     const sp = new URLSearchParams(location.search);
     const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"];
