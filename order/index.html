@@ -64,6 +64,10 @@
     <input id="contact" name="contact" required placeholder="例如 @yourname 或 you@gmail.com">
   </div>
   <div>
+    <label for="order-email" id="email-label">接收工單確認信與回覆通知的 Email（推薦填寫）</label>
+    <input id="order-email" name="email" type="email" placeholder="例如 you@gmail.com（若上方已填 Email 可留空）">
+  </div>
+  <div>
     <label for="note" id="note-label">備註（選填 — ⚠️ 請勿在此填寫密碼）</label>
     <textarea id="note" name="note" rows="3" placeholder="例如：方便配合登入驗證的時段、付款方式偏好（切勿填寫密碼）"></textarea>
   </div>
@@ -126,6 +130,8 @@
       qtyOpt:(n)=>`${n} 組帳號`,
       contactLabel:'你的 Discord / Telegram / Email 聯絡方式',
       contactPh:'例如 @yourname 或 you@gmail.com',
+      emailLabel:'接收工單確認信與回覆通知的 Email（推薦填寫）',
+      emailPh:'例如 you@gmail.com（若上方已填 Email 可留空）',
       noteLabel:'備註（選填 — ⚠️ 請勿在此填寫密碼）',
       notePh:'例如：方便配合登入驗證的時段、付款方式偏好（切勿填寫密碼）',
       agreePre:'我已閱讀並同意 ',
@@ -142,7 +148,7 @@
       sumPolicyW:(d)=>`全程質保（${d} 天）：非個人因素失效優先補開，無法補開按未使用天數比例退款｜代充值需密碼`,
       sumPolicyN:'不質保版：僅保成功開通交付，交付後不補開、不退款｜代充值需密碼',
       totalLabel:'合計 ',
-      okTicket:(tid)=>`已建立私密站內客服工單 ${tid}！已為你開啟對話視窗，確認付款後再於工單內提供臨時密碼即可。`,
+      okTicket:(tid, em)=>`已建立私密站內客服工單 ${tid}！${em ? `確認信已寄送至 ${em}。` : ''}已為你開啟對話視窗，確認付款後再於工單內提供臨時密碼即可。`,
       okDc:'訂單訊息已複製！加入 Discord 後貼到下單頻道（切勿貼密碼）。',
       okTg:'訂單訊息已複製！請貼到 Telegram 下單主題（切勿貼密碼）。',
       msg:{head:'【QuotaPulse 新訂單｜Google AI Pro 5TB】',id:'訂單編號',plan:'方案',policy:'質保類型',qty:'數量',total:'合計',method:'開通方式',methodVal:'帳號代充值（確認付款後僅於一對一私密對話提供帳密）',contact:'聯絡方式',note:'備註',src:'來源'},
@@ -169,6 +175,8 @@
       qtyOpt:(n)=>`${n} 个账号`,
       contactLabel:'你的 Discord / Telegram / Email 联系方式',
       contactPh:'例如 @yourname 或 you@gmail.com',
+      emailLabel:'接收工单确认信与回复通知的 Email（推荐填写）',
+      emailPh:'例如 you@gmail.com（如上方已填 Email 可留空）',
       noteLabel:'备注（选填 — ⚠️ 请勿在此填写密码）',
       notePh:'例如：方便配合登录验证的时段、付款方式偏好（切勿填写密码）',
       agreePre:'我已阅读并同意 ',
@@ -185,7 +193,7 @@
       sumPolicyW:(d)=>`全程质保（${d} 天）：非个人因素失效优先补开，无法补开按未使用天数比例退款｜代充值需密码`,
       sumPolicyN:'不质保版：仅保成功开通交付，交付后不补开、不退款｜代充值需密码',
       totalLabel:'合计 ',
-      okTicket:(tid)=>`已创建私密站内客服工单 ${tid}！已为你打开对话窗口，确认付款后再于工单内提供临时密码即可。`,
+      okTicket:(tid, em)=>`已创建私密站内客服工单 ${tid}！${em ? `确认信已发送至 ${em}。` : ''}已为你打开对话窗口，确认付款后再于工单内提供临时密码即可。`,
       okDc:'订单信息已复制！加入 Discord 后粘贴到下单频道（切勿贴密码）。',
       okTg:'订单信息已复制！请粘贴到 Telegram 下单主题（切勿贴密码）。',
       msg:{head:'【QuotaPulse 新订单｜Google AI Pro 5TB】',id:'订单编号',plan:'套餐',policy:'质保类型',qty:'数量',total:'合计',method:'开通方式',methodVal:'账号代充值（确认付款后仅于一对一私密对话提供账密）',contact:'联系方式',note:'备注',src:'来源'},
@@ -212,6 +220,8 @@
       qtyOpt:(n)=>`${n} ${n===1?'account':'accounts'}`,
       contactLabel:'Your Discord / Telegram / Email',
       contactPh:'e.g. @yourname or you@gmail.com',
+      emailLabel:'Email for Ticket Confirmation & Reply Alerts (recommended)',
+      emailPh:'e.g. you@gmail.com (optional if already entered above)',
       noteLabel:'Notes (optional — ⚠️ NEVER enter passwords here)',
       notePh:'e.g. preferred payment method, best time for sign-in verification (NO passwords)',
       agreePre:'I agree to the ',
@@ -228,7 +238,7 @@
       sumPolicyW:(d)=>`Full Warranty (${d} days): priority restore or pro-rata unused-day refund | Password required`,
       sumPolicyN:'No Warranty: initial activation only, no refund/replacement after delivery | Password required',
       totalLabel:'Total ',
-      okTicket:(tid)=>`Private live ticket ${tid} created! Share your temporary password inside the ticket only after payment confirmation.`,
+      okTicket:(tid, em)=>`Private live ticket ${tid} created! ${em ? `Confirmation email sent to ${em}. ` : ''}Share your temporary password inside the ticket only after payment confirmation.`,
       okDc:'Order message copied! Paste it in the Discord order channel (NEVER paste passwords publicly).',
       okTg:'Order message copied! Paste it in the Telegram order topic (NEVER paste passwords publicly).',
       msg:{head:'[QuotaPulse New Order | Google AI Pro 5TB]',id:'Order ID',plan:'Plan',policy:'Warranty',qty:'Qty',total:'Total',method:'Delivery',methodVal:'Assisted top-up (password shared ONLY in 1-on-1 private chat after payment)',contact:'Contact',note:'Notes',src:'Source'},
@@ -276,6 +286,9 @@
   Array.from(form.qty.options).forEach((o) => { o.textContent = t.qtyOpt(Number(o.value)); });
   document.getElementById('contact-label').textContent = t.contactLabel;
   form.contact.placeholder = t.contactPh;
+  const emLbl = document.getElementById('email-label');
+  if (emLbl) emLbl.textContent = t.emailLabel;
+  if (form.email) form.email.placeholder = t.emailPh;
   document.getElementById('note-label').textContent = t.noteLabel;
   form.note.placeholder = t.notePh;
   document.getElementById('agree-pre').textContent = t.agreePre;
@@ -388,16 +401,19 @@
     btn.disabled = true;
     try {
       if (!window.__QP_SUPPORT__) throw new Error('Support widget loading, please retry.');
+      const rawEmail = (form.email && form.email.value ? form.email.value.trim() : '');
+      const rawContact = form.contact.value.trim();
       const res = await window.__QP_SUPPORT__.createTicket({
         category: 'order',
         subject: `${t.orderPrefix} ${orderId} · Pro 5TB (${t.pnames[p.id]})`,
-        customerContact: form.contact.value.trim(),
+        customerContact: rawContact,
+        customerEmail: rawEmail || rawContact,
         orderId,
         planId: p.id,
         message: msg,
       });
       err.style.color = '#34d399';
-      err.textContent = t.okTicket(res.ticket.id);
+      err.textContent = t.okTicket(res.ticket.id, res.ticket.email_dispatched ? res.ticket.masked_email : '');
       window.__QP_SUPPORT__.openThread(res.ticket.id);
     } catch (ex) {
       err.style.color = '#f87171';

@@ -589,8 +589,16 @@
         const val = window.prompt(copy.emailPrompt, "");
         if (!val || !val.trim()) return;
         try {
-          await bindEmail(currentId, "", val.trim());
+          const bindRes = await bindEmail(currentId, "", val.trim());
           await pollCurrent();
+          if (bindRes && bindRes.confirmation_dispatched && bindRes.ticket && bindRes.ticket.masked_email) {
+            emBtn.title =
+              loc === "en"
+                ? `Confirmation email sent to ${bindRes.ticket.masked_email}`
+                : loc === "zh-cn"
+                  ? `已寄送确认信至 ${bindRes.ticket.masked_email}`
+                  : `已寄送確認信至 ${bindRes.ticket.masked_email}`;
+          }
         } catch (err) {
           alert((err && err.message) || "Email 格式不正確");
         }
@@ -611,9 +619,12 @@
           submitBtn.textContent = copy.submittingBtn;
         }
         try {
+          const rawContact = (contactEl?.value || "").trim();
+          const explicitEmail = (document.getElementById("qp-w-email")?.value || "").trim();
           const res = await createTicket({
             category: catEl?.value || "general",
-            customerContact: (contactEl?.value || "").trim(),
+            customerContact: rawContact,
+            customerEmail: explicitEmail || rawContact,
             message: msg,
           });
           if (msgEl) msgEl.value = "";
