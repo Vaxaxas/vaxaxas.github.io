@@ -22,6 +22,7 @@
   const hoursOut = document.getElementById("hoursOut");
   const recEl = document.getElementById("rec");
   const badgeEl = document.getElementById("rec-badge");
+  const unitsEl = document.getElementById("rec-units");
   const whyEl = document.getElementById("why");
   const barEl = document.getElementById("bar");
   const goEl = document.getElementById("go");
@@ -58,6 +59,7 @@
       copiedBtn: "已複製 ✓",
       manualBtn: "請手動複製",
       sharePrompt: "請手動複製以下估算結果：",
+      unitsLabel: (u) => `每週強度約 ${u} 單位`,
       badges: {
         free: "官方免費方案（免購買）",
         official: "Google 官方方案（本站未販售）",
@@ -191,6 +193,7 @@
       copiedBtn: "已复制 ✓",
       manualBtn: "请手动复制",
       sharePrompt: "请手动复制以下测算结果：",
+      unitsLabel: (u) => `每周强度约 ${u} 单位`,
       badges: {
         free: "官方免费方案（免购买）",
         official: "Google 官方方案（本站未售）",
@@ -324,6 +327,7 @@
       copiedBtn: "Copied ✓",
       manualBtn: "Copy from prompt",
       sharePrompt: "Copy your quota estimate below:",
+      unitsLabel: (u) => `~${u} units / week`,
       badges: {
         free: "Official Free Tier ($0)",
         official: "Official Google Plan (Not Sold Here)",
@@ -467,8 +471,11 @@
       return "team-premium";
     }
     // Personal Google Account: Free -> AI Plus -> AI Pro 5TB -> Ultra 5x -> Ultra 20x -> Ultra 20x + Credits/Multi
-    if (rounded <= 0.25 && modelNeed === "basic") return "free";
-    if (rounded <= 0.45 && modelNeed === "basic") return "ai-plus";
+    // Only skip Free & AI Plus when the user explicitly locks "frontier" (Neon/Carbon/Claude required).
+    if (modelNeed !== "frontier") {
+      if (rounded <= 0.2) return "free";
+      if (rounded <= 0.5) return "ai-plus";
+    }
     if (rounded <= 1.0) return "pro-5tb";
     if (rounded <= 5.0) return "ultra-5x";
     if (rounded <= 20.0) return "ultra-20x";
@@ -477,7 +484,7 @@
 
   function update() {
     const accountType = accountEl ? accountEl.value : "personal";
-    const modelNeed = modelEl ? modelEl.value : "frontier";
+    const modelNeed = modelEl ? modelEl.value : "auto";
     const d = Number(daysEl.value);
     const h = Number(hoursEl.value);
     const a = Number(agentsEl.value);
@@ -498,6 +505,9 @@
     if (badgeEl) {
       badgeEl.textContent = COPY.badges[spec.badge] || "";
       badgeEl.dataset.avail = spec.badge || "";
+    }
+    if (unitsEl && COPY.unitsLabel) {
+      unitsEl.textContent = COPY.unitsLabel(uStr);
     }
     barEl.style.width = Math.min(100, Math.max(2, (raw / 20) * 100)) + "%";
 
